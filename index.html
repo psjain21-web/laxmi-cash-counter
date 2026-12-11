@@ -303,12 +303,13 @@
         <div class="card">
           <label>Counter Collections</label>
           <div style="font-size:1.15rem; font-weight:800;" id="kpi-collections">₹0</div>
-          <span style="font-size:0.68rem; color:var(--text-muted);">Bills (Cash/Card/UPI)</span>
+          <div id="kpi-collections-split" style="font-size:0.7rem; font-weight:700; color:var(--text-muted); margin-top:3px; line-height:1.35;">Cash: ₹0 | Card: ₹0 | UPI: ₹0</div>
+          <div id="kpi-collections-disc" style="font-size:0.7rem; font-weight:700; color:#7c3aed; margin-top:2px;">Less Discount: -₹0</div>
         </div>
         <div class="card">
           <label>Other Receipts</label>
           <div style="font-size:1.15rem; font-weight:800;" id="kpi-nobill">₹0</div>
-          <span style="font-size:0.68rem; color:var(--text-muted);">No-bill sales/advance</span>
+          <div id="kpi-nobill-split" style="font-size:0.7rem; font-weight:700; color:var(--text-muted); margin-top:3px; line-height:1.35;">Cash: ₹0 | Card: ₹0 | UPI: ₹0</div>
         </div>
         <div class="card">
           <label>Credit Extended</label>
@@ -2250,7 +2251,9 @@
       return {
         opening, totalTurnover,
         collections: payCash + payOther,
+        payCash, payCard, payUpi,
         nobill: recCash + recOther,
+        recCash, recCard, recUpi,
         credit, cashOut,
         expenses, withdrawals,
         discounts: totalDisc,
@@ -2272,7 +2275,17 @@
       document.getElementById('dash-digital-total').textContent = `UPI: ₹${f.upiTotal.toLocaleString('en-IN')} | Card: ₹${f.cardTotal.toLocaleString('en-IN')}`;
 
       document.getElementById('kpi-collections').textContent = '₹' + f.collections.toLocaleString('en-IN');
+      document.getElementById('kpi-collections-split').innerHTML =
+        `<span style="color:#15803d;">Cash: ₹${f.payCash.toLocaleString('en-IN')}</span> • ` +
+        `<span style="color:#1e40af;">Card: ₹${f.payCard.toLocaleString('en-IN')}</span> • ` +
+        `<span style="color:#0e7490;">UPI: ₹${f.payUpi.toLocaleString('en-IN')}</span>`;
+      document.getElementById('kpi-collections-disc').textContent =
+        `Less Discount: -₹${f.discounts.toLocaleString('en-IN')}`;
       document.getElementById('kpi-nobill').textContent = '₹' + f.nobill.toLocaleString('en-IN');
+      document.getElementById('kpi-nobill-split').innerHTML =
+        `<span style="color:#15803d;">Cash: ₹${f.recCash.toLocaleString('en-IN')}</span> • ` +
+        `<span style="color:#1e40af;">Card: ₹${f.recCard.toLocaleString('en-IN')}</span> • ` +
+        `<span style="color:#0e7490;">UPI: ₹${f.recUpi.toLocaleString('en-IN')}</span>`;
       document.getElementById('kpi-credit').textContent = '₹' + f.credit.toLocaleString('en-IN');
       document.getElementById('kpi-outflows').textContent = '₹' + f.cashOut.toLocaleString('en-IN');
       document.getElementById('kpi-opening').textContent = '₹' + f.opening.toLocaleString('en-IN');
